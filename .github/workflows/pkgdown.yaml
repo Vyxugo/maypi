@@ -18,7 +18,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - uses: r-lib/actions/setup-pandoc@v2
 
@@ -32,11 +32,29 @@ jobs:
           needs: website
 
       - name: Build site
-        run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
+        run: |
+          # The usual server of this small script sometimes refuses: it is taken from GitHub.
+          toc <- file.path(tools::R_user_dir("pkgdown", "cache"), "bootstrap-toc", "1.0.1", "bootstrap-toc.min.js")
+          dir.create(dirname(toc), recursive = TRUE, showWarnings = FALSE)
+          download.file("https://raw.githubusercontent.com/afeld/bootstrap-toc/v1.0.1/dist/bootstrap-toc.min.js", toc, mode = "wb", quiet = TRUE)
+          stopifnot(tools::sha256sum(toc) == "e2f79541bbbbfff2e4e534a673b615e3c331b4ccbdf1edba71fe4cae06589f0a")
+          # When another server does not answer, the page is built again.
+          for (k in 1:3) {
+            done <- tryCatch({
+              pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
+              TRUE
+            }, error = function(e) {
+              message("Attempt ", k, ": ", conditionMessage(e))
+              FALSE
+            })
+            if (done) break
+            Sys.sleep(30 * k)
+          }
+          if (!done) stop("The page could not be built.")
         shell: Rscript {0}
 
       - name: Deploy to GitHub pages
-        uses: JamesIves/github-pages-deploy-action@v4.5.0
+        uses: JamesIves/github-pages-deploy-action@v4.8.0
         with:
           clean: false
           branch: gh-pages
