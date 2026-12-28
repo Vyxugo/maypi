@@ -1,0 +1,100 @@
+# maypi
+
+*maypi* means “where?” in Quechua. It makes the **location map of a
+study** in R: write the coordinates, choose a style and the figure comes
+out complete, with the country, the region, the legend, the north arrow,
+the scale, the coordinates and your photos. It works for any country and
+needs no key or account.
+
+## Install
+
+``` r
+
+# install.packages("pak")
+pak::pak("Vyxugo/maypi")
+
+# or with the git address
+remotes::install_git("https://github.com/Vyxugo/maypi.git")
+```
+
+## Use
+
+Without code, in the browser:
+
+``` r
+
+maypi::maypi_app()
+```
+
+With code:
+
+``` r
+
+library(maypi)
+
+m <- maypi(c(-6.2113, -77.9564), name = "Experimental station", style = "cascade")
+m
+
+maypi_save(m, "figure_1.png", dpi = 300)
+maypi_caption(m)
+```
+
+There are nine styles, see `maypi_catalog("styles")`:
+
+![The nine styles of maypi](reference/figures/styles.jpg)
+
+The nine styles of maypi
+
+## Data
+
+Boundaries come from [GADM](https://gadm.org) (free for academic use,
+not for commercial use; `boundaries =` takes your own), images from
+Esri, and other layers from Copernicus, ESA, NOAA and OpenStreetMap. The
+sources are written under each map: keep them in your figure.
+
+## Authors
+
+- Victor-Hugo Baldera-Chapoñan
+- Flavio Lozano-Isla
+
+Part of [Inkaverse](https://inkaverse.com/).
+
+## License
+
+maypi is free: anyone can use it, change it and share it under the
+[GPL-3](https://vyxugo.github.io/maypi/LICENSE.md) license.
+
+# Package index
+
+## Make a map
+
+- [`maypi()`](https://vyxugo.github.io/maypi/reference/maypi.md) :
+  Location map of a study area
+- [`maypi_app()`](https://vyxugo.github.io/maypi/reference/maypi_app.md)
+  : Application to make maps without writing code
+- [`maypi_save()`](https://vyxugo.github.io/maypi/reference/maypi_save.md)
+  : Save the map
+- [`maypi_caption()`](https://vyxugo.github.io/maypi/reference/maypi_caption.md)
+  : Figure caption with the data sources
+
+## Change it
+
+- [`update(`*`<maypi>`*`)`](https://vyxugo.github.io/maypi/reference/update.maypi.md)
+  : Change a map without starting again
+- [`maypi_edit()`](https://vyxugo.github.io/maypi/reference/maypi_edit.md)
+  [`maypi_pieces()`](https://vyxugo.github.io/maypi/reference/maypi_edit.md)
+  : Pieces of a map and how to change them
+- [`maypi_grob()`](https://vyxugo.github.io/maypi/reference/maypi_grob.md)
+  : Use the map inside other figures
+
+## Options and data
+
+- [`maypi_options()`](https://vyxugo.github.io/maypi/reference/maypi_options.md)
+  : Options of the maps
+- [`maypi_catalog()`](https://vyxugo.github.io/maypi/reference/maypi_catalog.md)
+  : Styles, backgrounds and symbols available
+- [`maypi_boundaries()`](https://vyxugo.github.io/maypi/reference/maypi_boundaries.md)
+  : Administrative boundaries of any country
+- [`maypi_cache()`](https://vyxugo.github.io/maypi/reference/maypi_cache.md)
+  : Folder used to keep downloaded map data
+
