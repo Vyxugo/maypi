@@ -1,0 +1,9 @@
+/* The same bar as the application: soft grey, with the logo and icons. */
+.navbar { background: #E5E6E6 !important; border-bottom: 1px solid #D0D2D3; }
+.navbar-brand { color: #A32929 !important; font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; padding-top: 0; padding-bottom: 0; }
+.navbar small.nav-text { align-self: center; }
+main { margin-top: 1rem; }
+.navbar-brand::before { content: ""; width: 27px; height: 32px; margin-right: .45rem; background: url("logo.png") center / contain no-repeat; }
+.navbar .nav-link { color: #33393E !important; font-weight: 500; }
+.navbar .nav-link .fa, .navbar .nav-link .fas { margin-right: .35rem; }
+.navbar .nav-item.active .nav-link, .navbar .nav-link.active { background: transparent !important; box-shadow: inset 0 -3px #A32929; border-radius: 0; }

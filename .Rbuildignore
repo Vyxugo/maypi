@@ -14,3 +14,4 @@
 ^Rplots\.pdf$
 ^LICENSE\.md$
 ^.*\.tar\.gz$
+^online$

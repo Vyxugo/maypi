@@ -1,0 +1,41 @@
+url: https://vyxugo.github.io/maypi/
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#A32929"
+    link-color: "#286A8A"
+  opengraph:
+    image:
+      src: man/figures/logo.png
+
+home:
+  title: Study area location maps in R
+  description: Write the coordinates and get the finished location map of a study, for any country.
+
+navbar:
+  bg: light
+  structure:
+    left: [home, reference, news]
+    right: [search, github]
+  components:
+    home:
+      icon: fas fa-home
+      text: Home
+      href: index.html
+    reference:
+      icon: fas fa-map-marker-alt
+      text: Functions
+      href: reference/index.html
+    news:
+      icon: fas fa-list
+      text: News
+      href: news/index.html
+
+reference:
+- title: Make a map
+  contents: [maypi, maypi_app, maypi_save, maypi_caption]
+- title: Change it
+  contents: [update.maypi, maypi_pieces, maypi_edit, maypi_grob]
+- title: Options and data
+  contents: [maypi_options, maypi_catalog, maypi_boundaries, maypi_cache]
