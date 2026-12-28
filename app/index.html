@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>maypi</title>
+    <script
+      src="./shinylive/load-shinylive-sw.js"
+      type="module"
+    ></script>
+    <script type="module">
+      import { runExportedApp } from "./shinylive/shinylive.js";
+      runExportedApp({
+        id: "root",
+        appEngine: "r",
+      });
+    </script>
+    <link rel="stylesheet" href="./shinylive/style-resets.css" />
+    <link rel="stylesheet" href="./shinylive/shinylive.css" />
+    <link rel="icon" href="logo.png">
+  </head>
+  <body>
+    <style>
+  #wait{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;background:#fff;color:#2e2e2e;font:16px/1.5 system-ui,sans-serif;text-align:center;transition:opacity .4s}
+  #wait.ready{opacity:0;pointer-events:none}
+  #wait img{width:96px;height:auto}
+  #wait p{margin:0;max-width:34ch}
+  #wait .bar{width:min(260px,70vw);height:6px;border-radius:3px;background:#e8e8e6;overflow:hidden}
+  #wait .bar i{display:block;height:100%;width:2%;background:#a32929;transition:width .5s}
+  #wait small{color:#6b6b6b;max-width:40ch}
+</style>
+<div id="wait" role="status">
+  <img src="logo.png" alt="maypi">
+  <p id="wait-text">Opening maypi</p>
+  <div class="bar"><i></i></div>
+  <small id="wait-note"></small>
+</div>
+<script>
+  (() => {
+    const lang = (navigator.language || "en").slice(0, 2), box = document.getElementById("wait"), bar = box.querySelector("i"), note = document.getElementById("wait-note");
+    const all = {
+      es: ["Abriendo maypi", "La primera vez se descarga todo y puede tardar un par de minutos. Después abre más rápido.", "Está tardando más de lo normal. Revisa tu conexión o recarga la página."],
+      pt: ["Abrindo o maypi", "Na primeira vez tudo é baixado e pode levar alguns minutos. Depois abre mais rápido.", "Está demorando mais que o normal. Verifique sua conexão ou recarregue a página."],
+      en: ["Opening maypi", "The first time everything is downloaded and it can take a couple of minutes. Later it opens faster.", "It is taking longer than usual. Check your connection or reload the page."] };
+    const say = all[lang] || all.en;
+    document.getElementById("wait-text").textContent = say[0]; note.textContent = say[1];
+    // The helper of the page tells each file that arrives.
+    let files = 0; const start = Date.now(), total = 60;
+    if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.type === "maypi-file") files++; });
+    const timer = setInterval(() => {
+      const s = (Date.now() - start) / 1000; bar.style.width = Math.min(97, 2 + 80 * Math.min(1, files / total) + 15 * (1 - Math.exp(-s / 40))) + "%";
+      let ready = false; try { const f = document.querySelector("iframe"); ready = !!(f && f.contentDocument.querySelector("nav.nav") && f.contentWindow.Shiny && f.contentWindow.Shiny.shinyapp && f.contentWindow.Shiny.shinyapp.isConnected()); } catch (e) {}
+      if (ready) { clearInterval(timer); box.classList.add("ready"); setTimeout(() => box.remove(), 500); }
+      else if (s > 240) note.textContent = say[2];
+      if (document.querySelector(".loading-wrapper-error")) { clearInterval(timer); box.remove(); }
+    }, 400);
+  })();
+</script>
+    <div style="height: 100vh; width: 100vw" id="root"></div>
+    
+  </body>
+</html>
