@@ -26,5 +26,5 @@ The folder in use, invisibly when it is changed.
 
 ``` r
 maypi_cache()
-#> [1] "/tmp/RtmpatIDzy/maypi"
+#> [1] "/tmp/RtmpLSjCX0/maypi"
 ```
