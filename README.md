@@ -2,6 +2,10 @@
 
 *maypi* means "where?" in Quechua. It makes the **location map of a study** in R: write the coordinates, choose a style and the figure comes out complete, with the country, the region, the legend, the north arrow, the scale, the coordinates and your photos. It works for any country and needs no key or account.
 
+## Try it now
+
+[**Open the app**](https://vyxugo.github.io/maypi/app/) in your browser, without installing anything. The first time it takes a minute or two to open.
+
 ## Install
 
 ```r
@@ -14,7 +18,7 @@ remotes::install_git("https://github.com/Vyxugo/maypi.git")
 
 ## Use
 
-Without code, in the browser:
+The same app, faster, on your computer:
 
 ```r
 maypi::maypi_app()
@@ -38,7 +42,7 @@ There are nine styles, see `maypi_catalog("styles")`:
 
 ## Data
 
-Boundaries come from [GADM](https://gadm.org) (free for academic use, not for commercial use; `boundaries =` takes your own), images from Esri, and other layers from Copernicus, ESA, NOAA and OpenStreetMap. The sources are written under each map: keep them in your figure.
+Boundaries come from [GADM](https://gadm.org) (free for academic use, not for commercial use; `boundaries =` takes your own), images from Esri, and other layers from Copernicus, ESA, NOAA and OpenStreetMap. The app of the web page takes the boundaries from [geoBoundaries](https://www.geoboundaries.org), and those of Peru from IGN and OCHA. The sources are written under each map: keep them in your figure.
 
 ## Authors
 

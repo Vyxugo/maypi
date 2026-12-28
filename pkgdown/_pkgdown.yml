@@ -16,13 +16,17 @@ home:
 navbar:
   bg: light
   structure:
-    left: [home, reference, news]
+    left: [home, app, reference, news]
     right: [search, github]
   components:
     home:
       icon: fas fa-home
       text: Home
       href: index.html
+    app:
+      icon: fas fa-window-maximize
+      text: Open the app
+      href: app/index.html
     reference:
       icon: fas fa-map-marker-alt
       text: Functions

@@ -28,7 +28,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::pkgdown, local::.
+          extra-packages: any::pkgdown, any::shinylive, local::.
           needs: website
 
       - name: Build site
@@ -52,6 +52,10 @@ jobs:
           }
           if (!done) stop("The page could not be built.")
         shell: Rscript {0}
+
+      # The application runs in the browser of the visitor: https://vyxugo.github.io/maypi/app/
+      - name: Build the application
+        run: Rscript web/build.R docs/app
 
       - name: Deploy to GitHub pages
         uses: JamesIves/github-pages-deploy-action@v4.8.0
