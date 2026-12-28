@@ -1,0 +1,33 @@
+Package: maypi
+Type: Package
+Title: Study Area Location Maps for Any Country
+Version: 0.4.0
+Authors@R: c(
+    person("Victor-Hugo", "Baldera-Chapoñan", email = "victorhugobalderachaponan@gmail.com",
+           role = c("aut", "cre"), comment = c(ORCID = "0009-0003-4321-7103")),
+    person("Flavio", "Lozano-Isla", email = "flozanoisla@gmail.com",
+           role = "aut", comment = c(ORCID = "0000-0002-0714-669X")),
+    person("Inkaverse", role = "cph"))
+Description: Draws publication ready location maps of a study area anywhere in
+    the world from its coordinates. The country, region and district panels,
+    the zoom lines, the coordinates, the north arrow, the scale bar and the
+    legend are placed automatically. Backgrounds include satellite imagery,
+    relief, elevation, slope, land cover and 'Sentinel-2' vegetation indices,
+    all from free sources. Photos of the experiment can be added to the figure.
+    A 'Shiny' application makes the same maps without writing code. Part of the
+    'inkaverse' project <https://inkaverse.com/>.
+License: GPL-3
+URL: https://github.com/Vyxugo/maypi, https://inkaverse.com/
+BugReports: https://github.com/Vyxugo/maypi/issues
+Copyright: See the file inst/COPYRIGHTS
+Encoding: UTF-8
+Language: en-US
+Depends: R (>= 4.1.0)
+Imports: bslib (>= 0.5.0), curl (>= 5.0.0), graphics, grDevices, grid, jpeg, jsonlite,
+    leaflet, magick, png, qrcode, ragg, rlang, rnaturalearthdata (>= 1.0.0),
+    sf (>= 1.0-9), shiny (>= 1.7.0), stats, svglite, systemfonts (>= 1.1.0),
+    terra (>= 1.7-0), tools, utils, zip
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1

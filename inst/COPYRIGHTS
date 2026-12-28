@@ -1,0 +1,15 @@
+inst/app/www/home/cover.jpg
+  Figure 1 of Cerda-Tenorio et al. (2026). Comparison of Five Multi-Trait Selection
+  Methods for Identifying Promising Quinoa (Chenopodium quinoa Willd.) Accessions in an
+  Andean Valley of Ayacucho, Peru. Agronomy 16, 2557.
+  https://doi.org/10.3390/agronomy16242557
+  License CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Saved as JPEG.
+
+inst/app/www/styles, inst/app/www/home/mark.jpg, inst/app/www/home/move.jpg, man/figures/styles.jpg
+  Example maps made with maypi. Boundaries: GADM 4.1. Images and base maps: Esri, Maxar,
+  Earthstar Geographics. Elevation: Terrain Tiles on AWS. Land cover: ESA WorldCover 2021.
+  Each map shows its sources.
+
+inst/app/www/logo.png, man/figures/logo.png
+  Made with huito from "Mapa Mundi de las Indias", Felipe Guaman Poma de Ayala, Nueva
+  coronica y buen gobierno (1615), Royal Danish Library, public domain.

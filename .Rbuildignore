@@ -1,0 +1,16 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^figuras_referencia$
+^estilos_de_mapas\.png$
+^galeria$
+^dev$
+^\.claude$
+^\.github$
+^docs$
+^pkgdown$
+^README\.qmd$
+^cran-comments\.md$
+^tests/testthat/Rplots\.pdf$
+^Rplots\.pdf$
+^LICENSE\.md$
+^.*\.tar\.gz$

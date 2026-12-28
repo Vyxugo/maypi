@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+Rplots.pdf
+*.tar.gz
+*.Rcheck/
+.claude/
+.positai
+
+# Figures of other authors, only for reference
+figuras_referencia/
+estilos_de_mapas.png
